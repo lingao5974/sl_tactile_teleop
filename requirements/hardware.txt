@@ -1,0 +1,6 @@
+# Linux + Python 3.10 + 已配置 NVIDIA 驱动/CUDA；在仓库根目录安装。
+-r ../requirements.txt
+-c constraints.txt
+./vendor/piper_sdk/piper_sdk-0.7.0a1-py3-none-any.whl
+pin==4.1.0
+./SDK_Publish_1.2.10[gpu]

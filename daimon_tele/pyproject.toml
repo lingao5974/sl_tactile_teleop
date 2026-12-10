@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daimon-tele"
+version = "0.1.0"
+authors = [{name = "lingao"}]
+license = "MIT"
+description = "Teleoperation data collection for Piper arm, cameras and tactile sensors"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = ["numpy>=1.24,<3", "opencv-contrib-python==4.10.0.84"]
+
+[project.optional-dependencies]
+robot = ["piper-sdk==0.7.0a1", "pin==4.1.0"]
+dev = ["pytest>=8,<10", "ruff==0.11.13"]
+
+[project.scripts]
+daimon-collect = "daimon_tele.teleop_collect:main"
+daimon-tactile-collect = "daimon_tele.tactile_collect:main"
+daimon-configure-devices = "daimon_tele.configure_devices:main"
+
+[tool.setuptools.packages.find]
+include = ["daimon_tele*"]
+exclude = ["daimon_tele.egg-info*"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"

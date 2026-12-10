@@ -1,0 +1,21 @@
+<launch>
+    <!-- 当前机器的前、左相机序列号，可通过启动参数覆盖。 -->
+    <arg name="serial_f" default="CC1T3530063"/>
+    <arg name="serial_l" default="CC1365304FY"/>
+    <include file="$(find astra_camera)/launch/dabai.launch">
+        <arg name="camera_name" value="camera_f"/>
+        <arg name="serial_number" value="$(arg serial_f)"/>
+        <arg name="device_num" value="2"/>
+        <arg name="enable_depth" value="false"/>
+        <arg name="depth_align" value="false"/>
+        <arg name="enable_point_cloud" value="false"/>
+    </include>
+    <include file="$(find astra_camera)/launch/dabai.launch">
+        <arg name="camera_name" value="camera_l"/>
+        <arg name="serial_number" value="$(arg serial_l)"/>
+        <arg name="device_num" value="2"/>
+        <arg name="enable_depth" value="false"/>
+        <arg name="depth_align" value="false"/>
+        <arg name="enable_point_cloud" value="false"/>
+    </include>
+</launch>

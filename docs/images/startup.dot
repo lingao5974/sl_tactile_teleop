@@ -1,0 +1,18 @@
+digraph startup {
+  graph [rankdir=TB, bgcolor="#f8fafc", pad="0.35", nodesep="0.4", ranksep="0.4", label="从安装到采集", labelloc=t, fontsize=20, fontname="Noto Sans CJK SC"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#cbd5e1", fontname="Noto Sans CJK SC", fontsize=13, margin="0.2,0.12"];
+  edge [color="#64748b", fontname="Noto Sans CJK SC", fontsize=11];
+  install [label="安装 Python / 两种 SDK / libuvc"];
+  config [label="运行 0.configure_devices.sh\n按编号选择相机与触觉位置"];
+  can [label="激活 CAN\n1.activate_can.sh"];
+  check [label="全部设备只读检查\n3.launch_collect.sh --check-only", fillcolor="#dbeafe", color="#93c5fd"];
+  decision [shape=diamond, label="检查通过？", fillcolor="#eff6ff"];
+  repair [label="检查报错\n驱动 / 权限 / 供电 / 线缆 / ID", fillcolor="#fef3c7", color="#fcd34d"];
+  operator [label="现场扶持机械臂，急停可用", fillcolor="#fef3c7", color="#fcd34d"];
+  launch [label="正式启动：3.launch_collect.sh\n设备就绪后自动开启重力补偿", fillcolor="#0f172a", color="#0f172a", fontcolor=white];
+  record [label="Enter：复位触觉后开始录制"];
+  stop [label="再按 Enter：回位并结束本段\ne：保存并退出", fillcolor="#dcfce7", color="#86efac"];
+  install -> config -> can -> check -> decision;
+  decision -> repair [label="否"]; repair -> check;
+  decision -> operator [label="是"]; operator -> launch -> record -> stop;
+}

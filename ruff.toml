@@ -1,0 +1,10 @@
+# 检查项目维护的源码、测试与工具；厂商发行文件保持原样。
+target-version = "py310"
+line-length = 120
+include = ["daimon_tele/daimon_tele/**/*.py", "daimon_tele/test/**/*.py", "scripts/**/*.py"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[lint.per-file-ignores]
+"daimon_tele/test/*.py" = ["B011"]

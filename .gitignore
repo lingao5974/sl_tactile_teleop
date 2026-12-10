@@ -1,0 +1,98 @@
+# Python 解释器缓存；厂商 .pyd 是运行库，必须保留并由 LFS 管理。
+__pycache__/
+*.py[cod]
+!*.pyd
+.Python
+
+# Python 打包与构建副本（SDK 的 build/ 与发行目录内容重复）。
+*.egg-info/
+.eggs/
+build/
+dist/
+wheelhouse/
+
+# 开发工具缓存、测试结果与覆盖率。
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.tox/
+.nox/
+.cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+junit*.xml
+
+# 实际采集数据；保留本机文件，使用单独存储/备份。
+data/
+datasets/
+episode_*/
+/daimon_tele/[0-9][0-9][0-9][0-9]*/
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.bag
+*.mcap
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# 运行日志、临时传输与崩溃转储。
+logs/
+*.log
+tmp/
+*.tmp
+*.bak
+*.tar.gz
+.rsync-partial/
+core
+core.*
+*.core
+
+# 脚本生成的本机设备/路径配置及备份；公开模板必须保留。
+config/local.env
+config/local.env.*
+!config/local.env.example
+.env
+.env.*
+!.env.example
+
+# 凭据与私钥，不能上传；SSL 公共证书如确有需要应单独审查。
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.json
+
+# 虚拟环境和本机安装目录。
+venv/
+.venv/
+env/
+conda-meta/
+
+# 旧 Piper 目录只含缓存；完整发行包在 vendor/piper_sdk/。
+/piper_sdk/
+# 用户独立的嵌套仓库。
+/sl_teleop/
+# 本机旧说明；开源项目使用 README.MD。
+/readme.md
+
+# 编辑器、助手与操作系统状态。
+.vscode/
+.idea/
+.marscode/
+.agents/
+.codex/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 重要：不全局忽略 .so/.pyd/.dll/.lib/.whl/.seal 等厂商运行库。
+# SDK 原始模型与二进制应保留，由 .gitattributes 配置 Git LFS。

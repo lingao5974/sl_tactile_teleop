@@ -1,0 +1,16 @@
+digraph hardware {
+  graph [rankdir=LR, bgcolor="#f8fafc", pad="0.35", nodesep="0.4", ranksep="0.7", label="设备连接与数据采集", labelloc=t, fontsize=20, fontname="Noto Sans CJK SC"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#cbd5e1", fontname="Noto Sans CJK SC", fontsize=13, margin="0.18,0.13"];
+  edge [color="#64748b", fontname="Noto Sans CJK SC", fontsize=11, fontcolor="#475569"];
+  robot [label="Piper 机械臂\nUSB-CAN · 1 Mbps"];
+  rgb [label="前相机 + 左相机\nUSB · 640×480"];
+  tactile [label="右触觉 + 左触觉\nUSB"];
+  piper [label="Piper SDK V3", fillcolor="#dbeafe", color="#93c5fd"];
+  uvc [label="libuvc · 30 FPS\n无需 ROS", fillcolor="#dbeafe", color="#93c5fd"];
+  sdk [label="Daimon SDK · CUDA\n双进程 / 共享内存 · 90 Hz", fillcolor="#dbeafe", color="#93c5fd"];
+  app [label="采集主进程\n统一采样行号", fillcolor="#0f172a", color="#0f172a", fontcolor="white"];
+  files [label="CSV：状态 / 力 / 同步索引\nMP4：相机 / 触觉", fillcolor="#dcfce7", color="#86efac"];
+  robot -> piper; rgb -> uvc; tactile -> sdk;
+  piper -> app [label="反馈"]; uvc -> app; sdk -> app;
+  app -> files [label="写盘"];
+}

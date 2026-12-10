@@ -1,0 +1,44 @@
+name: Code quality and offline tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+        # 离线测试不使用厂商二进制，避免下载全部 LFS 运行库。
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements/dev.txt
+            daimon_tele/pyproject.toml
+      - name: Install offline test dependencies
+        run: python -m pip install -r requirements/dev.txt piper-sdk==0.7.0a1
+      - name: Check code style
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: Check Bash syntax
+        run: for file in bash/*.sh scripts/*.sh; do bash -n "$file"; done
+      - name: Run offline tests
+        run: python -m pytest -c daimon_tele/pyproject.toml daimon_tele/test -q
+      - name: Check repository contents
+        run: python scripts/check_repo.py
+      - name: Run mock collection
+        run: |
+          PYTHON_BIN="$(command -v python)" bash bash/3.launch_collect.sh --mock --duration 1 --output-dir /tmp/daimon-ci-full
+          PYTHON_BIN="$(command -v python)" bash bash/4.launch_tactile.sh --mock --duration 1 --output-dir /tmp/daimon-ci-tactile
