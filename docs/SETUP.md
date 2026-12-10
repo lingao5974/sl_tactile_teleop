@@ -86,6 +86,43 @@ bash bash/0.configure_devices.sh
 
 ## 6. 检查
 
+### 单独读取 Piper 反馈
+
+下面测试只连接 CAN、查询固件和反馈，不使能机械臂、不发送运动指令：
+
+```bash
+python - <<'PY'
+from daimon_tele.config import RobotConfig
+from daimon_tele.robot import build_robot
+
+robot = build_robot(RobotConfig(can_name="can0", enable_on_connect=False), mock=False)
+try:
+    robot.connect()
+    print(robot.get_state())
+finally:
+    robot.close()
+    if robot.piper is not None:
+        robot.piper.DisconnectPort()
+PY
+```
+
+将 `can0` 换成实际接口名。预期能识别固件并打印关节角和夹爪位置。接口 UP 不代表机械臂一定有反馈；固件查询超时应检查供电、CAN 线、接口名及集线器。
+
+### 单独测试双触觉
+
+将下面两处序列号换成自己的：
+
+```bash
+python SDK_Publish_1.2.10/dual_tactile_reader.py \
+  --dev0 M26190174 --dev1 M2625400117 \
+  --backend cuda --target_hz 90 --duration 5 \
+  --defm --depth --shear --enable_force --force_mode pipeline
+```
+
+程序运行约 5 秒，打印双侧读取状态与帧信息。初始化和复位期间保持触觉表面无接触。需要窗口预览时追加 `--display`，并确保在有桌面显示的终端运行。
+
+### 完整检查
+
 ```bash
 bash scripts/test.sh -q
 bash bash/3.launch_collect.sh --mock --duration 2 --output-dir /tmp/daimon_mock
