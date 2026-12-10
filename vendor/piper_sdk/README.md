@@ -1,6 +1,6 @@
 # Piper SDK 发行包
 
-版本：`piper-sdk==0.7.0a1`。完整 wheel 来自 [PyPI 发行版](https://pypi.org/project/piper-sdk/0.7.0a1/)，包含 Python SDK、示例和发行元数据，使用 Git LFS 保存。
+版本：`piper-sdk==0.7.0a1`。完整 wheel 来自 [PyPI 发行版](https://pypi.org/project/piper-sdk/0.7.0a1/)，包含 Python SDK、示例和发行元数据，以普通 Git 二进制文件保存。
 
 ```bash
 python -m pip install ./vendor/piper_sdk/piper_sdk-0.7.0a1-py3-none-any.whl

@@ -100,8 +100,13 @@ def main():
                     rb"version https://git-lfs.github.com/spec/v1\noid sha256:[0-9a-f]{64}\nsize [0-9]+\n", content
                 ):
                     errors.append(f"LFS 指针格式无效: {name}")
-        elif size > 10 * 1024 * 1024:
-            errors.append(f"超过 10 MiB 且未使用 LFS: {name}")
+        elif size > 100 * 1024 * 1024:
+            errors.append(f"超过当前仓库 100 MiB 单文件检查上限: {name}")
+        elif size > 10 * 1024 * 1024 and not (
+            name.startswith(("SDK_Publish_1.2.10/", "vendor/"))
+            and Path(name).suffix.lower() in {".so", ".pyd", ".dll", ".lib", ".onnx", ".pt", ".seal", ".whl"}
+        ):
+            errors.append(f"超过 10 MiB 的非 SDK 大文件，请核对是否应提交: {name}")
     if errors:
         print("\n".join(errors))
         return 1

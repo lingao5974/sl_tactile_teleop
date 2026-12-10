@@ -1,6 +1,6 @@
 # Daimon 触觉 SDK 1.2.10
 
-本目录保留厂商 SDK 的 Python 模块、PyArmor 运行时、模型/计算运行库、Linux/Windows 二进制与示例。二进制文件通过 Git LFS 保存；克隆后先在仓库根目录运行 `git lfs pull`。
+本目录保留厂商 SDK 的 Python 模块、PyArmor 运行时、模型/计算运行库、Linux/Windows 二进制与示例。二进制文件直接随 Git 仓库保存；克隆后即可安装，不需要 Git LFS。
 
 ## 安装
 

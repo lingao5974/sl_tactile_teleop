@@ -8,14 +8,14 @@
 
 ## 1. 获取完整仓库
 
-安装 Git LFS 后克隆，或在已经克隆的目录执行：
+完整 SDK 二进制直接随 Git 保存，不需要 LFS。当前 Gitee 仓库没有 LFS 服务，所以已采用普通 Git 存储。
 
 ```bash
-git lfs install --local
-git lfs pull
+git clone https://gitee.com/gaolin1/sl_teleop.git
+cd sl_teleop
 ```
 
-普通源码压缩包不一定包含 LFS 实体文件。SDK `.so/.pyd/.dll` 和 Piper `.whl` 如果只有约 130 字节，通常仍是 LFS 指针，详见 [上传与克隆](GIT_UPLOAD.md)。
+私有仓库需要配置认证；也可通过 `git@gitee.com:gaolin1/sl_teleop.git` 使用 SSH。安装前保留完整目录结构，详见 [上传与克隆](GIT_UPLOAD.md)。
 
 ## 2. 创建 Python 环境
 

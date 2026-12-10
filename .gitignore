@@ -1,4 +1,4 @@
-# Python 解释器缓存；厂商 .pyd 是运行库，必须保留并由 LFS 管理。
+# Python 解释器缓存；厂商 .pyd 是运行库，必须保留并以二进制管理。
 __pycache__/
 *.py[cod]
 !*.pyd

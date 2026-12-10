@@ -39,8 +39,8 @@ ip -details -statistics link show can0
 ## SDK 模块、动态库或模型缺失
 
 ```bash
-git lfs pull
-git lfs ls-files
+git status
+python3 scripts/check_repo.py
 python -m pip show dmrobotics piper-sdk pin
 ```
 

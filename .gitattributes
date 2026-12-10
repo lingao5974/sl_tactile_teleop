@@ -7,13 +7,12 @@
 *.STEP binary
 *.png binary
 
-# 完整厂商运行库由 Git LFS 管理，克隆后执行 git lfs pull。
-*.so filter=lfs diff=lfs merge=lfs -text
-*.pyd filter=lfs diff=lfs merge=lfs -text
-*.dll filter=lfs diff=lfs merge=lfs -text
-*.lib filter=lfs diff=lfs merge=lfs -text
-*.onnx filter=lfs diff=lfs merge=lfs -text
-*.pt filter=lfs diff=lfs merge=lfs -text
-*.seal filter=lfs diff=lfs merge=lfs -text
-*.whl filter=lfs diff=lfs merge=lfs -text
-* !text !filter !merge !diff
+# 当前 Gitee 仓库不支持 LFS，完整 SDK 以普通 Git 二进制文件保存。
+*.so binary
+*.pyd binary
+*.dll binary
+*.lib binary
+*.onnx binary
+*.pt binary
+*.seal binary
+*.whl binary

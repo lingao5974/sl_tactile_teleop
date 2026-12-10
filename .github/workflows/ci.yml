@@ -15,9 +15,6 @@ jobs:
         python-version: ["3.10", "3.11"]
     steps:
       - uses: actions/checkout@v4
-        # 离线测试不使用厂商二进制，避免下载全部 LFS 运行库。
-        with:
-          lfs: false
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}

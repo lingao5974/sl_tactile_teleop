@@ -24,14 +24,14 @@
 
 ### 2.1 下载完整 SDK 文件
 
-厂商运行库通过 Git LFS 保存。克隆仓库后执行：
+厂商运行库直接随 Git 仓库保存，不需要 Git LFS。本项目的 Gitee 仓库未开通 LFS，因此使用普通 Git 二进制文件，保证克隆后得到完整 SDK。
 
 ```bash
-git lfs install --local
-git lfs pull
+git clone https://gitee.com/gaolin1/sl_teleop.git
+cd sl_teleop
 ```
 
-SDK 的 `.so/.pyd/.dll` 和 Piper `.whl` 应为实体文件；仅下载源码 ZIP 可能拿不到这些文件。完整触觉 SDK 位于 `SDK_Publish_1.2.10/`，Piper 发行包位于 `vendor/piper_sdk/`。
+私有仓库需要先配置认证；已配置 SSH 密钥时可使用 `git@gitee.com:gaolin1/sl_teleop.git`。完整触觉 SDK 位于 `SDK_Publish_1.2.10/`，Piper 发行包位于 `vendor/piper_sdk/`。
 
 ### 2.2 Python 和系统工具
 
@@ -102,7 +102,7 @@ python SDK_Publish_1.2.10/dual_tactile_reader.py \
 
 - 查不到设备：检查 USB、电源和线缆。
 - `cudaGetDeviceCount ... 804`：先检查 `nvidia-smi`；本机曾因驱动库与内核版本不一致导致此错误，完成更新并重启后恢复。
-- SDK 动态库无法加载：确认已 `git lfs pull`，并使用 Python 3.10。
+- SDK 动态库无法加载：确认仓库已完整克隆，并使用 Python 3.10。
 - 程序报告 `Finish Reset` 只代表触觉复位完成，不代表整套系统都就绪。
 
 ## 4. Piper SDK：安装和测试
@@ -277,10 +277,10 @@ bash bash/4.launch_tactile.sh
 - [开发与代码规范](CONTRIBUTING.md)
 - [排障](docs/TROUBLESHOOTING.md)
 - [验证记录](docs/VALIDATION.md)
-- [Git 上传、LFS 与克隆](docs/GIT_UPLOAD.md)
+- [Git 上传与克隆](docs/GIT_UPLOAD.md)
 - [第三方 SDK 说明](docs/THIRD_PARTY.md)
 
-本仓库入口文档为 `README.MD`。本机旧 `readme.md` 不上传；采集数据、日志、本机配置和重复构建产物也已由 `.gitignore` 排除。完整厂商运行库通过 Git LFS 上传。
+本仓库入口文档为 `README.MD`。本机旧 `readme.md` 不上传；采集数据、日志、本机配置和重复构建产物也已由 `.gitignore` 排除。完整厂商运行库直接随 Git 提交上传，不需要 LFS。
 
 ## 8. 开发规范与许可证
 
